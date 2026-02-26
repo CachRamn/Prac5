@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Transicion Dia y Noche</title>
+    <!-- La eqtiqueta link se usa para para importar recursos externos, en este caso la estamos usando para
+     vicular una hoja de estilos a nuestro ducumento HTML, sabemos que es una hoja de estilos por el atributo 
+     rel="stylesheet"-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="modo-dia"> <div class="contenedor-central">
+        <div class="ilustracion">
+            <img src="https://img.icons8.com/?size=100&id=arTIUtO5zOTy&format=png&color=000000" id="icono-sol" class="icono">
+            <img src="https://img.icons8.com/?size=100&id=njYtiuGq8w1i&format=png&color=000000" id="icono-luna" class="icono oculto">
+        </div>
+
+
+        <h1>Rotacion de la Tierra</h1>
+        <p id="mensaje">¡Buenos dias estrellitas, la tierra les dice hola!</p>
+        
+        <button id="interruptor">Hacer de Noche</button>
+    </div>
+
+    <!-- Esta linea carga un arivho JavaScript externo hacia nuestro ducmento HTML, por medio del atributo src especificamos
+     donde se encuentra el arivhco .js para obtener las interacciones -->
+    <script src="edit.js"></script>
+    
+</body>
+</html>

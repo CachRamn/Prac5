@@ -1,0 +1,132 @@
+/* Variables globales reutilizables para colores y transiciones 
+Sintaxis utilizada para variables --VARRIABLE */
+:root {
+    /* Colores del modo día */
+    --dia-bg: #87CEEB; /* Azul cielo */
+    --dia-texto: #2c3e50; 
+    --dia-boton: #f39c12;
+    
+    /* Colores del modo noche */
+    --noche-bg: #1a2a3a;
+    --noche-texto: #ecf0f1;
+    --noche-boton: #9b59b6;
+    
+    /* Variables de transición */
+    --transicion-lenta: 2s ease;
+    --transicion-rapida: 0.5s ease;
+}
+
+/* Configuración base del body */
+body {
+    margin: 0; /* Elimina margen por defecto */
+    height: 100vh; /* Altura total de la ventana */
+    display: flex; /* Permite centrar contenido */
+    justify-content: center; 
+    align-items: center; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Colores iniciales modo día */
+    background-color: var(--dia-bg);
+    color: var(--dia-texto);
+    
+    /* Transición suave entre modos */
+    transition: background-color var(--transicion-lenta), color var(--transicion-lenta);
+    overflow: hidden; /* Evita scroll innecesario */
+}
+
+/* Caja central con efecto glassmorphism */
+.contenedor-central {
+    text-align: center; 
+    background: rgba(255, 255, 255, 0.5); 
+    padding: 50px; 
+    border-radius: 30px; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    backdrop-filter: blur(10px); /* Efecto vidrio */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    width: 350px; 
+}
+
+/* Contenedor de iconos */
+.ilustracion {
+    position: relative;
+    height: 120px; 
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilo base de los iconos */
+.icono {
+    position: absolute; /* Se superponen */
+    width: 100px;
+    height: 100px;
+
+    /* Animaciones suaves */
+    transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Clase que oculta elementos con animación */
+.oculto {
+    opacity: 0; 
+    transform: translateY(30px) rotate(45deg); 
+}
+
+/* Estilos del botón */
+#interruptor {
+    margin-top: 20px;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    cursor: pointer; 
+    border: none;
+    border-radius: 50px;
+    background-color: var(--dia-boton);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+    transition: all var(--transicion-rapida);
+}
+
+/* Efecto hover del botón */
+#interruptor:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1); 
+}
+
+/* Efecto cuando se presiona */
+#interruptor:active {
+    transform: translateY(1px); 
+}
+
+/* Estilos que se activan cuando el body tiene modo-noche */
+body.modo-noche {
+    background-color: var(--noche-bg);
+    color: var(--noche-texto);
+}
+
+/* Cambio visual del contenedor en modo noche */
+body.modo-noche .contenedor-central {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cambio de color del botón en modo noche */
+body.modo-noche #interruptor {
+    background-color: var(--noche-boton);
+    box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+}
+
+/* Animación de rotación continua para el sol visible */
+#icono-sol:not(.oculto) {
+    animation: rotar 20s linear infinite;
+}
+
+/* Definición de la animación 
+@keyframes es una regla de CSS que define animaciones personalizadas*/
+@keyframes rotar {
+    from { transform: rotate(0deg); } 
+    to { transform: rotate(360deg); } 
+}
